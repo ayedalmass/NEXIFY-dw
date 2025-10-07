@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>فريق تطوير المواقع</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- خطوط وأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(to right, #0f1b2a, #1a2a3a);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #0f1b2a;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ff90;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #00ff90;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #112233;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .profile img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #00ff90;
+        }
+
+        .profile-info h2 {
+            margin: 0;
+            color: #00ff90;
+        }
+
+        .profile-info p {
+            margin-top: 5px;
+        }
+
+        form {
+            background-color: #112233;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        form button {
+            margin-top: 20px;
+            padding: 15px;
+            width: 100%;
+            font-size: 1.2rem;
+            background-color: #00ff90;
+            border: none;
+            color: #000;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #00cc70;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            background-color: #0f1b2a;
+            color: #aaa;
+        }
+
+        [data-aos] {
+            opacity: 0;
+            transition-property: transform, opacity;
+            transition-duration: 1s;
+        }
+    </style>
+</head>
+<body>
+
+    <header data-aos="fade-down">
+        <h1>NEXIFY | تطوير ويب </h1>
+    </header>
+
+    <div class="container">
+
+        <!-- ملف شخصي -->
+        <div class="profile" data-aos="fade-right">
+            <img src="121.JPG" alt="صورتك">
+            <div class="profile-info">
+                <h2>م / عايض شاهر </h2>
+                <p>المسؤول والمالك لفريق تطوير المواقع. أعمل على تحويل الأفكار إلى مشاريع رقمية احترافية.</p>
+            </div>
+        </div>
+
+        <!-- نموذج برشور -->
+        <form id="projectForm" data-aos="fade-up">
+            <h2 style="color:#00ff90;">برشور المشروع</h2>
+
+            <label for="name">اسم العميل</label>
+            <input type="text" id="name" required>
+
+            <label for="service">نوع الخدمة المطلوبة</label>
+            <select id="service" required>
+                <option value="">-- اختر خدمة --</option>
+                <option>تصميم موقع تعريفي</option>
+                <option>موقع متجر إلكتروني</option>
+                <option>موقع شخصي</option>
+                <option>تطبيق ويب</option>
+                <option>أخرى</option>
+            </select>
+
+            <label for="projectDesc">وصف المشروع</label>
+            <textarea id="projectDesc" rows="5" required></textarea>
+
+            <label for="budget">الميزانية المتوقعة</label>
+            <input type="text" id="budget">
+
+            <label for="contact">وسيلة التواصل (رقم أو بريد)</label>
+            <input type="text" id="contact" required>
+
+            <button type="button" onclick="sendToWhatsApp()">إرسال عبر واتساب</button>
+        </form>
+
+    </div>
+
+    <footer>
+        &copy; 2025 جميع الحقوق محفوظة - فريق تطوير المواقع | NEXIFY 
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        AOS.init();
+
+        function sendToWhatsApp() {
+            const name = document.getElementById("name").value;
+            const service = document.getElementById("service").value;
+            const desc = document.getElementById("projectDesc").value;
+            const budget = document.getElementById("budget").value;
+            const contact = document.getElementById("contact").value;
+
+            if (!name || !service || !desc || !contact) {
+                alert("يرجى ملء جميع الحقول المطلوبة");
+                return;
+            }
+
+            const message = `*برشور طلب خدمة جديدة*%0A
+👤 *الاسم:* ${name}%0A
+🛠️ *الخدمة المطلوبة:* ${service}%0A
+📝 *وصف المشروع:* ${desc}%0A
+💰 *الميزانية:* ${budget}%0A
+📞 *وسيلة التواصل:* ${contact}%0A`;
+
+            const phone = "967738961000";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
